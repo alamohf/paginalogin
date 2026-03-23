@@ -1,0 +1,309 @@
+
+    :root {
+      --roxo-escuro:  #4527a0;
+      --roxo-medio:   #7c4dff;
+      --roxo-claro:   #ede7f6;
+      --branco:       #ffffff;
+      --cinza-claro:  #f5f5f5;
+      --cinza-texto:  #607d8b;
+      --cinza-borda:  #dde1e7;
+      --sombra:       rgba(69, 39, 160, 0.18);
+    }
+ 
+    /* =====================================================
+       2. RESET E BASE
+    ===================================================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+ 
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: var(--roxo-claro);
+      min-height: 100vh;
+ 
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+ 
+      padding: 1.5rem; 
+    }
+ 
+
+    .wrapper {
+      display: flex;          
+      width: 100%;
+      max-width: 900px;       
+      min-height: 540px;
+      border-radius: 20px;
+      overflow: hidden;       
+      box-shadow: 0 16px 48px var(--sombra);
+    }
+ 
+
+    .painel-imagem {
+ 
+      flex: 1;
+ 
+  
+      background-image: url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&q=80');
+      background-size: cover;    
+      background-position: center; 
+ 
+      
+      position: relative;
+    }
+ 
+
+    .painel-imagem::before {
+      content: '';         
+      position: absolute;
+      inset: 0;             
+      background: linear-gradient(
+        160deg,
+        rgba(69, 39, 160, 0.75) 0%,
+        rgba(124, 77, 255, 0.55) 100%
+      );
+    }
+ 
+   
+    .painel-imagem .conteudo {
+      position: relative;
+      height: 100%;
+      display: flex;
+      flex-direction: column;  
+      justify-content: flex-end;
+      padding: 2.5rem;
+      color: var(--branco);
+    }
+ 
+    .painel-imagem .tag {
+      display: inline-block;
+      background-color: rgba(255, 255, 255, 0.2);
+      padding: 0.3rem 0.8rem;
+      border-radius: 50px;   
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+ 
+    .painel-imagem h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.9rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+ 
+    .painel-imagem p {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 1.6;
+      max-width: 30ch; 
+    }
+ 
+
+    .painel-form {
+      flex: 1;
+      background-color: var(--branco);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 3rem 2.5rem;
+    }
+ 
+   
+    .form-cabecalho {
+      margin-bottom: 2rem;
+    }
+ 
+   
+    .logo {
+      width: 42px;
+      height: 42px;
+      background-color: var(--roxo-medio);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+ 
+    .form-cabecalho h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #1a1a2e;
+    }
+ 
+    .form-cabecalho p {
+      font-size: 0.85rem;
+      color: var(--cinza-texto);
+      margin-top: 0.3rem;
+    }
+ 
+
+    .campo {
+      margin-bottom: 1.2rem;
+    }
+ 
+    .campo label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--cinza-texto);
+      margin-bottom: 0.4rem;
+    }
+ 
+    .campo .input-wrapper {
+      position: relative;
+    }
+ 
+    .campo .icone-campo {
+      position: absolute;
+      top: 50%;
+      left: 0.9rem;
+      transform: translateY(-50%); 
+      font-size: 1rem;
+      pointer-events: none; 
+    }
+ 
+    .campo input {
+      width: 100%;
+      padding: 0.75rem 1rem 0.75rem 2.6rem; 
+      border: 2px solid var(--cinza-borda);
+      border-radius: 10px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.92rem;
+      color: #2d2d2d;
+      background-color: var(--cinza-claro);
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s, background-color 0.25s;
+    }
+ 
+   
+    .campo input:focus {
+      border-color: var(--roxo-medio);
+      background-color: var(--branco);
+      box-shadow: 0 0 0 3px rgba(124, 77, 255, 0.15);
+    }
+ 
+  
+    .opcoes {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      font-size: 0.8rem;
+    }
+ 
+    .lembrar {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--cinza-texto);
+      cursor: pointer;
+    }
+ 
+    .lembrar input[type="checkbox"] {
+      accent-color: var(--roxo-medio);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+ 
+    .esqueci {
+      color: var(--roxo-medio);
+      text-decoration: none;
+      font-weight: 700;
+    }
+ 
+    .esqueci:hover {
+      text-decoration: underline;
+    }
+ 
+
+    .btn-entrar {
+      width: 100%;
+      padding: 0.9rem;
+      background: linear-gradient(135deg, var(--roxo-medio), var(--roxo-escuro));
+      color: var(--branco);
+      border: none;
+      border-radius: 10px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.25s, transform 0.1s;
+    }
+ 
+    .btn-entrar:hover {
+      opacity: 0.88;
+    }
+ 
+    .btn-entrar:active {
+      transform: scale(0.98);
+    }
+ 
+
+    .link-cadastro {
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: 0.83rem;
+      color: var(--cinza-texto);
+    }
+ 
+    .link-cadastro a {
+      color: var(--roxo-medio);
+      font-weight: 700;
+      text-decoration: none;
+    }
+ 
+    .link-cadastro a:hover {
+      text-decoration: underline;
+    }
+ 
+    
+    @media (max-width: 680px) {
+ 
+      body {
+        padding: 1rem;
+        align-items: flex-start; 
+        padding-top: 2rem;
+      }
+ 
+      .wrapper {
+        flex-direction: column; 
+        min-height: auto;
+        border-radius: 16px;
+      }
+ 
+    
+      .painel-imagem {
+        display: none;
+      }
+ 
+     
+      .painel-form {
+        padding: 2rem 1.5rem;
+      }
+ 
+      .form-cabecalho h1 {
+        font-size: 1.4rem;
+      }
+ 
+    }
+ 
+    @media (min-width: 681px) and (max-width: 900px) {
+      .painel-imagem h2 {
+        font-size: 1.4rem;
+      }
+      .painel-form {
+        padding: 2rem 1.8rem;
+      }
+    }
